@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="_shared.css">
 </head>
 <body>
-    <header class="hero"><h1>Privacy policy</h1><p class="tag">Color · effective 2026-05-15</p></header>
+    <header class="hero"><h1>Privacy policy</h1><p class="tag">Color · effective 2026-05-19</p></header>
     <div class="wrap">
         <nav class="crumbs"><a href="index.html">← Back to Color</a></nav>
 
@@ -16,8 +16,16 @@
         <h2>1. What we collect</h2>
         <p><strong>Nothing.</strong> Color does not collect, transmit, or sell any personal information. There is no analytics SDK, no crash-reporting SDK, no advertising SDK, no behavioural tracker. The app contains no third-party network code.</p>
 
-        <h2>2. On-device processing</h2>
-        <p>When you take a selfie, the image is held in memory long enough for Apple's Vision framework to detect facial landmarks and for Color to sample skin, hair, and eye colour patches. The image is then discarded unless you explicitly save the resulting palette card to your Photos library.</p>
+        <h2>2. On-device processing — Vision, ARKit, and the TrueDepth camera</h2>
+        <p>When you take a selfie, the image is held in memory long enough for Apple's <strong>Vision</strong> framework to detect facial landmarks and for Color to sample skin, hair, and eye colour patches. The image is then discarded unless you explicitly save the resulting palette card to your Photos library.</p>
+        <p>The Pro AR try-on feature uses Apple's <strong>ARKit</strong> <code>ARFaceTrackingConfiguration</code>, which on supported iPhones is backed by the <strong>TrueDepth camera</strong>. ARKit returns a real-time face mesh (lip and cheek vertex regions) which Color re-tints with shades from your best palette so you can preview lipstick and blush colours in the live camera feed. The face mesh and any TrueDepth depth data:</p>
+        <ul>
+            <li>are processed <strong>entirely on-device</strong> by Apple's ARKit / Vision frameworks;</li>
+            <li>are <strong>never transmitted off the device</strong> — there is no Color server, no cloud endpoint, and no third party that receives this data;</li>
+            <li>are <strong>not persisted</strong> — the mesh is only used to render the live preview and is discarded the moment you leave the AR Try-On screen;</li>
+            <li>are <strong>not used for identification, authentication, advertising, or profiling</strong> of any kind. Color does not perform face recognition.</li>
+        </ul>
+        <p><strong>No third-party AI service is involved.</strong> Color does not call OpenAI, Anthropic, Google, Microsoft, Amazon, Stability AI, Replicate, Hugging Face, or any other remote machine-learning service. All colour analysis is a deterministic rule-based classifier (sRGB→LAB transform plus 12-season decision thresholds) running on the device's CPU. There is no LLM, no cloud inference, no generative AI.</p>
 
         <h2>3. iCloud sync (Pro+ only)</h2>
         <p>Pro+ subscribers can opt in to CloudKit sync. CloudKit stores your saved palettes and closet items inside <em>your own</em> iCloud account using Apple's end-to-end encryption. We have no access to that database, no server you connect to, and no way to read your sync data.</p>
